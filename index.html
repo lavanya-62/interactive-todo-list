@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusList | Daily Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar"><a class="logo" href="#">Focus<span>List.</span></a><span class="date-label" id="today"></span></header>
+    <section class="intro">
+      <p class="eyebrow">YOUR PERSONAL TASK SPACE</p>
+      <h1>Make today<br><span>count.</span></h1>
+      <p>Small steps, steady progress. Add a task and keep moving.</p>
+    </section>
+    <section class="todo-panel" aria-label="To-do list">
+      <div class="panel-heading"><div><h2>My tasks</h2><p id="task-summary">Your day, organised.</p></div><span class="count" id="remaining-count">0 left</span></div>
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">Enter a new task</label>
+        <input id="task-input" type="text" placeholder="What needs to get done?" maxlength="120" autocomplete="off" required>
+        <button type="submit">Add task <span aria-hidden="true">＋</span></button>
+      </form>
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="active">To do</button>
+        <button class="filter" type="button" data-filter="completed">Completed</button>
+      </div>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state">No tasks here yet. Add your first task above.</p>
+      <footer class="panel-footer"><span id="total-count">0 tasks total</span><button id="clear-completed" class="clear-button" type="button">Clear completed</button></footer>
+    </section>
+    <p class="tip">Your tasks are saved in this browser automatically.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
